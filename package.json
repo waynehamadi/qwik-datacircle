@@ -1,0 +1,86 @@
+{
+  "name": "@datacircle/qwik",
+  "version": "0.1.0",
+  "description": "Qwik components and hooks for Datacircle's open API. Find the best GTM APIs. List every API and see which provider ranks first on each one. Search every provider's pricing plans. See where a provider ranks. No API key needed.",
+  "keywords": [
+    "qwik",
+    "qwik-city",
+    "qwikcity",
+    "qwik-components",
+    "gtm",
+    "gtm-apis",
+    "api",
+    "api-directory",
+    "api-pricing",
+    "b2b-data",
+    "data-enrichment",
+    "datacircle"
+  ],
+  "homepage": "https://datacircle.dev",
+  "bugs": {
+    "url": "https://github.com/waynehamadi/qwik-datacircle/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/waynehamadi/qwik-datacircle.git"
+  },
+  "license": "MIT",
+  "author": "Datacircle <wayne@datacircle.dev> (https://datacircle.dev)",
+  "type": "module",
+  "main": "./lib/index.qwik.cjs",
+  "module": "./lib/index.qwik.mjs",
+  "qwik": "./lib/index.qwik.mjs",
+  "types": "./lib-types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib-types/index.d.ts",
+      "import": "./lib/index.qwik.mjs",
+      "require": "./lib/index.qwik.cjs"
+    },
+    "./client": {
+      "types": "./lib-types/client.d.ts",
+      "import": "./lib/client.qwik.mjs",
+      "require": "./lib/client.qwik.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "lib-types"
+  ],
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "qwik build",
+    "build.lib": "vite build --mode lib",
+    "build.types": "tsc --emitDeclarationOnly",
+    "lint": "eslint \"src/**/*.ts*\"",
+    "test": "vitest run",
+    "test:live": "DATACIRCLE_LIVE=1 vitest run test/live",
+    "prepack": "npm run build && publint",
+    "qwik": "qwik"
+  },
+  "peerDependencies": {
+    "@builder.io/qwik": "^1.4.0"
+  },
+  "devDependencies": {
+    "@builder.io/qwik": "1.20.4",
+    "@eslint/js": "^9",
+    "@types/node": "20.19.0",
+    "eslint": "9.32.0",
+    "eslint-plugin-qwik": "1.20.4",
+    "globals": "16.4.0",
+    "prettier": "3.6.2",
+    "typescript": "5.4.5",
+    "typescript-eslint": "8.38.0",
+    "vite": "7.3.7",
+    "vite-tsconfig-paths": "^4.2.1",
+    "vitest": "^3.2.4",
+    "publint": "^0.3.25"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
